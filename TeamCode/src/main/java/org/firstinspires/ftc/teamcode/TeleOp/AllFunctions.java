@@ -113,7 +113,7 @@ public class AllFunctions extends LinearOpMode {
             //INTAKE CHECK
             if(gamepad1.dpadUpWasPressed())
             {
-                intakeSubsystem.runForward(0.8);
+                intakeSubsystem.runForward(0.6);
             }
             if(gamepad1.dpadDownWasPressed())
             {

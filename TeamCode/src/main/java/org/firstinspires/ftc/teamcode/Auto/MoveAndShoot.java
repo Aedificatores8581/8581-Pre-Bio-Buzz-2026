@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Subsystems.DriveTankSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.FlyWheelSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.TransferSubsystem;
 
 @Config
@@ -16,13 +17,15 @@ public class MoveAndShoot extends LinearOpMode {
     FlyWheelSubsystem flyWheelSubsystem = new FlyWheelSubsystem();
     DriveTankSubsystem driveTankSubsystem = new DriveTankSubsystem();
     TransferSubsystem transferSubsystem = new TransferSubsystem();
+
+    IntakeSubsystem intakeSubsystem = new IntakeSubsystem();
     ElapsedTime timer = new ElapsedTime();
 
     double elapsed;
     double timeOccuring = 0.0;
 
     //MUST BE MORE THAN 6 AND THAN THE DIF IS ACTUAL VALUE
-    public static double moveTime = 11.0;
+    public static double moveTime = 9.0;
 
 
 
@@ -32,6 +35,8 @@ public class MoveAndShoot extends LinearOpMode {
         flyWheelSubsystem.init(hardwareMap);
         driveTankSubsystem.init(hardwareMap);
         transferSubsystem.init(hardwareMap);
+        intakeSubsystem.init(hardwareMap);
+
 
 
 
@@ -62,14 +67,17 @@ public class MoveAndShoot extends LinearOpMode {
             double t = timeOccuring;
 
 
-            if (elapsed >= t && elapsed < t + 5) {
                 flyWheelSubsystem.runToVelocity();
+
+            if (elapsed >= t && elapsed < t + 5) {
                 transferSubsystem.runIn(1);
+                intakeSubsystem.runForward(0.6);
             }
 
             else if (elapsed >= t + 5 && elapsed < t + 6) {
                 flyWheelSubsystem.runToZero();
                 transferSubsystem.stop();
+                intakeSubsystem.stop();
             }
 
             else if (elapsed >= t + 6 && elapsed < t + moveTime) {

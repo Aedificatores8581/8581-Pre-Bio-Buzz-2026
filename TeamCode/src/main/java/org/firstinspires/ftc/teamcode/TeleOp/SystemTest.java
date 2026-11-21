@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 
 
-@TeleOp(name = "SystemTest", group = "TESTS")
+
 public class SystemTest extends OpMode {
 
     @Override

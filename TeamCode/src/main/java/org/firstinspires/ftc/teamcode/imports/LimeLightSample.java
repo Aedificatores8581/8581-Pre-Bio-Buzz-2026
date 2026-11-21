@@ -3,8 +3,11 @@ package org.firstinspires.ftc.teamcode.imports;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
+@TeleOp(name="LimeLightSample")
 public class LimeLightSample extends LinearOpMode {
 
     private Limelight3A limelight;
@@ -12,8 +15,8 @@ public class LimeLightSample extends LinearOpMode {
     @Override
     public void runOpMode()
     {
-        //hardware decleration
-        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        //hardware declaration
+        limelight = hardwareMap.get(Limelight3A.class, "LimeLight");
 
         //Milli Secs between each telemetry report
         telemetry.setMsTransmissionInterval(11);
@@ -25,6 +28,8 @@ public class LimeLightSample extends LinearOpMode {
          * Starts polling for data.
          */
         limelight.start();
+
+        waitForStart();
 
         while (opModeIsActive()) {
             LLResult result = limelight.getLatestResult();
