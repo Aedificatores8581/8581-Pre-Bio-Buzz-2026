@@ -41,6 +41,8 @@ public class LimeLightSample extends LinearOpMode {
                     telemetry.addData("Botpose", botpose.toString());
                 }
             }
+
+            telemetry.update();
         }
     }
 }
