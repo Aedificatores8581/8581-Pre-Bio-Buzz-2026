@@ -10,6 +10,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 @TeleOp(name="LimeLightSample")
 public class LimeLightSample extends LinearOpMode {
 
+    //THIS DO NOT USE THE LIMELIGHT SUBSYSTEM
+
     private Limelight3A limelight;
 
     @Override

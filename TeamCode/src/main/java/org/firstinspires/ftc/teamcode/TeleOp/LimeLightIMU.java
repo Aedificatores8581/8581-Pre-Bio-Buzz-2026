@@ -14,6 +14,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 @TeleOp(name="Lime Light IMU")
 public class LimeLightIMU extends LinearOpMode {
 
+    //THIS DO NOT USE THE LIMELIGHT SUBSYSTEM
+
     private Limelight3A limelight;
 
     private IMU imu;
