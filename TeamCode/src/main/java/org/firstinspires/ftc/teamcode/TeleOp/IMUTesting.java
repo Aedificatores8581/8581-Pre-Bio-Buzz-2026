@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Subsystems.DriveTankSubsystem;
 
-@TeleOp(name="IMU Testing")
+
 public class IMUTesting extends LinearOpMode {
 
     DriveTankSubsystem driveTankSubsystem = new DriveTankSubsystem();
