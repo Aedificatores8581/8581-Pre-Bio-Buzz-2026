@@ -12,5 +12,6 @@ public class LimeLightSubsystem {
     public void init(HardwareMap hwMap) {
         limelight = hwMap.get(Limelight3A.class, "LimeLight");
         imu = hwMap.get(IMU.class, "imu");
+        limelight.pipelineSwitch(0);
     }
 }
