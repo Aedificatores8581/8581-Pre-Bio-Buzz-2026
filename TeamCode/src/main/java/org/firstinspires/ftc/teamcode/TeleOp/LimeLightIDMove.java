@@ -1,10 +1,14 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
@@ -12,11 +16,16 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveTankSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.LimeLightSubsystem;
 
+@Config
 @TeleOp(name="Lime Light ID Move")
 public class LimeLightIDMove extends LinearOpMode {
 
     public DriveTankSubsystem driveTankSubsystem = new DriveTankSubsystem();
     public LimeLightSubsystem limeLightSubsystem = new LimeLightSubsystem();
+
+    public static double tolerance = 3;
+
+
 
     @Override
     public void runOpMode()
@@ -25,6 +34,15 @@ public class LimeLightIDMove extends LinearOpMode {
 
         driveTankSubsystem.init(hardwareMap);
         limeLightSubsystem.init(hardwareMap);
+
+        FtcDashboard dashboard = FtcDashboard.getInstance();
+        telemetry = new MultipleTelemetry(telemetry, dashboard.getTelemetry());
+
+        driveTankSubsystem.frontRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        driveTankSubsystem.backRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        driveTankSubsystem.backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+
+
 
         //control hub orientation
 
@@ -62,8 +80,14 @@ public class LimeLightIDMove extends LinearOpMode {
                     telemetry.addData("Botpose", botpose.toString());
 
                     //Checks for accuracy untested
-                    if(result.getTx() > 0 /* Max Right Value */) {
-                        driveTankSubsystem.strafe(0.1); //moves left to counter-act this
+                    if(result.getTx() > 0 + tolerance /* Max Right Value */) {
+                        driveTankSubsystem.strafe(-0.3); //moves left to counter-act this
+                    }
+                    else if(result.getTx() < 0 - tolerance) {
+                        driveTankSubsystem.strafe(0.3);
+                    }
+                    else  {
+                        driveTankSubsystem.stopMove();
                     }
                 }
             }
