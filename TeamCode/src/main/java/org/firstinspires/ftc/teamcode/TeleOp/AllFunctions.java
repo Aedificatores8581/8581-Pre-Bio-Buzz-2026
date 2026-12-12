@@ -3,12 +3,18 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.IMU;
 
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveTankSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.FlyWheelSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystems.LimeLightSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.TransferSubsystem;
 
 @Config
@@ -16,6 +22,14 @@ import org.firstinspires.ftc.teamcode.Subsystems.TransferSubsystem;
 public class AllFunctions extends LinearOpMode {
 
     public static double turningSpeed = 0.5;
+
+    public LimeLightSubsystem limeLightSubsystem = new LimeLightSubsystem();
+
+    public static double tolerance = 3;
+
+    //TOGGLE FOR AUTO AIM AND MAKE IT SHUT
+    //UNTESTED!!!
+    public static boolean autoAim = false;
 
     @Override
     public void runOpMode()  {
@@ -27,6 +41,7 @@ public class AllFunctions extends LinearOpMode {
         TransferSubsystem transferSubsystem = new TransferSubsystem();
 
 
+
         FtcDashboard dashboard = FtcDashboard.getInstance();
         telemetry = new MultipleTelemetry(telemetry, dashboard.getTelemetry());
 
@@ -35,8 +50,24 @@ public class AllFunctions extends LinearOpMode {
         intakeSubsystem.init(hardwareMap);
         driveTankSubsystem.init(hardwareMap);
         transferSubsystem.init(hardwareMap);
+        limeLightSubsystem.init(hardwareMap);
 
 
+        RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP, RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
+
+        limeLightSubsystem.imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
+
+
+        //Milli Secs between each telemetry report
+        telemetry.setMsTransmissionInterval(11);
+
+        //What pipeline to pull from
+        limeLightSubsystem.limelight.pipelineSwitch(0);
+
+        /*
+         * Starts polling for data.
+         */
+        limeLightSubsystem.limelight.start();
 
 
         waitForStart();
@@ -104,11 +135,40 @@ public class AllFunctions extends LinearOpMode {
                 for (int i = 0; i < speeds.length; i++) speeds[i] /= max;
             }
 
-            // apply the calculated values to the motors.
-            driveTankSubsystem.frontLeft.setPower(speeds[0]);
-            driveTankSubsystem.frontRight.setPower(speeds[1]);
-            driveTankSubsystem.backLeft.setPower(speeds[2]);
-            driveTankSubsystem.backRight.setPower(speeds[3]);
+            if(!autoAim) {
+                // apply the calculated values to the motors.
+                driveTankSubsystem.frontLeft.setPower(speeds[0]);
+                driveTankSubsystem.frontRight.setPower(speeds[1]);
+                driveTankSubsystem.backLeft.setPower(speeds[2]);
+                driveTankSubsystem.backRight.setPower(speeds[3]);
+            }
+
+            //LIME LIGHT CODE
+            YawPitchRollAngles orientation = limeLightSubsystem.imu.getRobotYawPitchRollAngles();
+            limeLightSubsystem.limelight.updateRobotOrientation(orientation.getYaw());
+
+
+            LLResult result = limeLightSubsystem.limelight.getLatestResult();
+            if (result != null) {
+                if (result.isValid()) {
+                    Pose3D botpose = result.getBotpose();
+                    telemetry.addData("tx", result.getTx());
+                    telemetry.addData("ty", result.getTy());
+                    telemetry.addData("Botpose", botpose.toString());
+
+                    if (autoAim) {
+
+                        //Checks for accuracy untested
+                        if (result.getTx() > 0 + tolerance /* Max Right Value */) {
+                            driveTankSubsystem.strafe(-0.3); //moves left to counter-act this
+                        } else if (result.getTx() < 0 - tolerance) {
+                            driveTankSubsystem.strafe(0.3);
+                        } else {
+                            driveTankSubsystem.stopMove();
+                        }
+                    }
+                }
+            }
 
             //INTAKE CHECK
             if(gamepad1.dpadUpWasPressed())
@@ -156,6 +216,7 @@ public class AllFunctions extends LinearOpMode {
 
             telemetry.addData("FlyWheel Velocity: ", flyWheelSubsystem.flyWheel.getVelocity());
             telemetry.addData("Intake Power: ", intakeSubsystem.intake.getPower());
+            telemetry.addData("AUTO-AIM: ", autoAim);
             telemetry.update();
 
 
