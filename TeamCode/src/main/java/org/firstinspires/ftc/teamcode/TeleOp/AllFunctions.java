@@ -32,6 +32,8 @@ public class AllFunctions extends LinearOpMode {
     //UNTESTED!!!
     public static boolean autoAim = false;
 
+    public int pipeCount = 0;
+
     @Override
     public void runOpMode()  {
 
@@ -62,12 +64,27 @@ public class AllFunctions extends LinearOpMode {
         //Milli Secs between each telemetry report
         telemetry.setMsTransmissionInterval(11);
 
+        while (!isStarted() && !isStopRequested()) {
+            if(gamepad1.dpadUpWasPressed() && pipeCount <= 9) {
+                pipeCount += 1;
+            }
+            else if(gamepad1.dpadDownWasPressed() && pipeCount >= 1) {
+                pipeCount -= 1;
+            }
+
+            telemetry.addData("Selected Pipe Line", pipeCount);
+            telemetry.update();
+        }
+
+        limeLightSubsystem.limelight.pipelineSwitch(pipeCount);
+
         //What pipeline to pull from
-        limeLightSubsystem.limelight.pipelineSwitch(0);
+        //limeLightSubsystem.limelight.pipelineSwitch(0);
 
         /*
          * Starts polling for data.
          */
+
         limeLightSubsystem.limelight.start();
 
 
@@ -171,6 +188,8 @@ public class AllFunctions extends LinearOpMode {
                             driveTankSubsystem.strafe(-0.3); //moves left to counter-act this
                         } else if (result.getTx() < 0 - tolerance) {
                             driveTankSubsystem.strafe(0.3);
+
+                            //Could be changed to turning or not for the turret
                         } else {
                             driveTankSubsystem.stopMove();
                         }
