@@ -23,16 +23,10 @@ import org.firstinspires.ftc.teamcode.Subsystems.TransferSubsystem;
 public class AllFunctions extends LinearOpMode {
 
     public static double turningSpeed = 0.5;
-
-    public LimeLightSubsystem limeLightSubsystem = new LimeLightSubsystem();
-
     public static double tolerance = 3;
-
-    //TOGGLE FOR AUTO AIM AND MAKE IT SHUT
-    //UNTESTED!!!
     public static boolean autoAim = false;
-
     public int pipeCount = 0;
+    public int numOfPipes = 9; //The number of available pipelines scaling from 0 to this
 
     @Override
     public void runOpMode()  {
@@ -42,8 +36,7 @@ public class AllFunctions extends LinearOpMode {
         IntakeSubsystem intakeSubsystem = new IntakeSubsystem();
         DriveTankSubsystem driveTankSubsystem = new DriveTankSubsystem();
         TransferSubsystem transferSubsystem = new TransferSubsystem();
-
-
+        LimeLightSubsystem limeLightSubsystem = new LimeLightSubsystem(); // was a public var
 
         FtcDashboard dashboard = FtcDashboard.getInstance();
         telemetry = new MultipleTelemetry(telemetry, dashboard.getTelemetry());
@@ -60,12 +53,12 @@ public class AllFunctions extends LinearOpMode {
 
         limeLightSubsystem.imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
 
-
         //Milli Secs between each telemetry report
-        telemetry.setMsTransmissionInterval(11);
+        telemetry.setMsTransmissionInterval(20);
 
+        //Pipeline switch in init phase
         while (!isStarted() && !isStopRequested()) {
-            if(gamepad1.dpadUpWasPressed() && pipeCount <= 9) {
+            if(gamepad1.dpadUpWasPressed() && pipeCount <= numOfPipes) {
                 pipeCount += 1;
             }
             else if(gamepad1.dpadDownWasPressed() && pipeCount >= 1) {
@@ -77,13 +70,6 @@ public class AllFunctions extends LinearOpMode {
         }
 
         limeLightSubsystem.limelight.pipelineSwitch(pipeCount);
-
-        //What pipeline to pull from
-        //limeLightSubsystem.limelight.pipelineSwitch(0);
-
-        /*
-         * Starts polling for data.
-         */
 
         limeLightSubsystem.limelight.start();
 
@@ -108,11 +94,11 @@ public class AllFunctions extends LinearOpMode {
 
             // DRIVE CODE
 
-            // Mecanum drive is controlled with three axes: drive (front-and-back),
+            // Mechanic drive is controlled with three axes: drive (front-and-back),
             // strafe (left-and-right), and twist (rotating the whole chassis).
             double drive = gamepad1.left_stick_y * -1;
             double strafe = gamepad1.left_stick_x;
-            double twist = gamepad1.right_stick_x  * turningSpeed; //FLIPPING
+            double twist = gamepad1.right_stick_x  * turningSpeed;
 
             /*
              * If we had a gyro and wanted to do field-oriented control, here
@@ -135,8 +121,7 @@ public class AllFunctions extends LinearOpMode {
              * https://en.wikipedia.org/wiki/Rotation_(mathematics)#Two_dimensions
              */
 
-            // You may need to multiply some of these by -1 to invert direction of
-            // the motor.  This is not an issue with the calculations themselves.
+
             double[] speeds = {
                     (drive + strafe + twist),
                     (drive - strafe - twist),
