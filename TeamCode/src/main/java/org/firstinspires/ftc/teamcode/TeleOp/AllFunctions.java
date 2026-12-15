@@ -81,6 +81,13 @@ public class AllFunctions extends LinearOpMode {
             //set PIDF
             flyWheelSubsystem.setPIDF();
 
+            if(gamepad1.left_trigger_pressed) {
+                autoAim = true;
+            }
+            else if(gamepad1.right_trigger_pressed) {
+                autoAim = false;
+            }
+
             // DRIVE CODE
 
             // Mecanum drive is controlled with three axes: drive (front-and-back),
