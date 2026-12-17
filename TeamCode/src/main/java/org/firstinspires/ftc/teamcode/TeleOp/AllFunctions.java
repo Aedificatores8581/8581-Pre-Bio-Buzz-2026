@@ -65,7 +65,7 @@ public class AllFunctions extends LinearOpMode {
                 pipeCount -= 1;
             }
 
-            telemetry.addData("Selected Pipe Line", pipeCount);
+            telemetry.addData("Selected Pipe Line \n0 = Red\n1 = Blu", pipeCount);
             telemetry.update();
         }
 
