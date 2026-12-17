@@ -18,16 +18,16 @@ public class DriveTankSubsystem {
 
         frontLeft = hwMap.get(DcMotorEx.class, "FrontLeft");
         frontLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-      //  frontLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+
         frontRight = hwMap.get(DcMotorEx.class, "FrontRight");
         frontRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-       // frontRight.setDirection(DcMotorSimple.Direction.REVERSE);
+
         backLeft = hwMap.get(DcMotorEx.class, "BackLeft");
         backLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-      //  backLeft.setDirection(DcMotorSimple.Direction.REVERSE);
+
         backRight = hwMap.get(DcMotorEx.class, "BackRight");
         backRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        backRight.setDirection(DcMotorSimple.Direction.REVERSE);
+        backRight.setDirection(DcMotorSimple.Direction.REVERSE); //IMPORTANT OT RECALL
 
     }
 
@@ -60,6 +60,18 @@ public class DriveTankSubsystem {
         frontRight.setPower(targetPower);
         backLeft.setPower(targetPower);
         backRight.setPower(-1 * targetPower);
+    }
+
+    /**
+     * @param targetPower IMPORTANT: positive values turn left and negative turns right
+     *
+     * **/
+    public void turn(double targetPower) {
+
+        frontLeft.setPower(-1 * targetPower);
+        frontRight.setPower(targetPower);
+        backLeft.setPower(-1 * targetPower);
+        backRight.setPower(targetPower);
     }
 
     public void stopMove() {

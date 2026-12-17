@@ -58,7 +58,7 @@ public class AllFunctions extends LinearOpMode {
 
         //Pipeline switch in init phase
         while (!isStarted() && !isStopRequested()) {
-            if(gamepad1.dpadUpWasPressed() && pipeCount <= numOfPipes) {
+            if(gamepad1.dpadUpWasPressed() && pipeCount < numOfPipes) {
                 pipeCount += 1;
             }
             else if(gamepad1.dpadDownWasPressed() && pipeCount >= 1) {
@@ -86,9 +86,11 @@ public class AllFunctions extends LinearOpMode {
             flyWheelSubsystem.setPIDF();
 
             if(gamepad1.left_trigger_pressed) {
+                driveTankSubsystem.stopMove();
                 autoAim = true;
             }
             else if(gamepad1.right_trigger_pressed) {
+                driveTankSubsystem.stopMove();
                 autoAim = false;
             }
 
@@ -168,11 +170,12 @@ public class AllFunctions extends LinearOpMode {
 
                     if (autoAim) {
 
+
                         //Checks for accuracy untested
                         if (result.getTx() > 0 + tolerance /* Max Right Value */) {
-                            driveTankSubsystem.strafe(-0.3); //moves left to counter-act this
+                            driveTankSubsystem.turn(-0.3); //moves left to counter-act this
                         } else if (result.getTx() < 0 - tolerance) {
-                            driveTankSubsystem.strafe(0.3);
+                            driveTankSubsystem.turn(0.3); //TEST THE TURN FEATURE IT WOULD BE BETTER
 
                             //Could be changed to turning or not for the turret
                         } else {
