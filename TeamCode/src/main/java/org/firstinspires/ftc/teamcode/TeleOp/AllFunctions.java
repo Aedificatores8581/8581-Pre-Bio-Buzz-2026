@@ -26,7 +26,7 @@ public class AllFunctions extends LinearOpMode {
     public static double tolerance = 3;
     public static boolean autoAim = false;
     public int pipeCount = 0;
-    public int numOfPipes = 9; //The number of available pipelines scaling from 0 to this
+    public int numOfPipes = 2; //The number of available pipelines scaling from 0 to this
 
     @Override
     public void runOpMode()  {
@@ -65,7 +65,7 @@ public class AllFunctions extends LinearOpMode {
                 pipeCount -= 1;
             }
 
-            telemetry.addData("Selected Pipe Line \n0 = Red\n1 = Blu", pipeCount);
+            telemetry.addData("Selected Pipe Line \n0 = Red\n1 = Blu\n", pipeCount);
             telemetry.update();
         }
 
