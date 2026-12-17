@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.TransferSubsystem;
 public class AllFunctions extends LinearOpMode {
 
     public static double turningSpeed = 0.5;
-    public static double tolerance = 3;
+    public static double tolerance = 5;
     public static boolean autoAim = false;
     public int pipeCount = 0;
     public int numOfPipes = 2; //The number of available pipelines scaling from 0 to this
@@ -85,11 +85,8 @@ public class AllFunctions extends LinearOpMode {
             //set PIDF
             flyWheelSubsystem.setPIDF();
 
-            if(gamepad1.left_trigger_pressed) {
-                driveTankSubsystem.stopMove();
-                autoAim = true;
-            }
-            else if(gamepad1.right_trigger_pressed) {
+
+            if(gamepad1.right_trigger_pressed) {
                 driveTankSubsystem.stopMove();
                 autoAim = false;
             }
@@ -168,14 +165,19 @@ public class AllFunctions extends LinearOpMode {
                     telemetry.addData("ty", result.getTy());
                     telemetry.addData("Botpose", botpose.toString());
 
+                    if(gamepad1.left_trigger_pressed) {
+                        driveTankSubsystem.stopMove();
+                        autoAim = true;
+                    }
+
                     if (autoAim) {
 
 
                         //Checks for accuracy untested
                         if (result.getTx() > 0 + tolerance /* Max Right Value */) {
-                            driveTankSubsystem.turn(-0.3); //moves left to counter-act this
+                            driveTankSubsystem.turn(-0.2); //moves left to counter-act this
                         } else if (result.getTx() < 0 - tolerance) {
-                            driveTankSubsystem.turn(0.3); //TEST THE TURN FEATURE IT WOULD BE BETTER
+                            driveTankSubsystem.turn(0.2); //TEST THE TURN FEATURE IT WOULD BE BETTER
 
                             //Could be changed to turning or not for the turret
                         } else {
